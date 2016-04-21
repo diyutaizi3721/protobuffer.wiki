@@ -3,6 +3,7 @@ Ext.data.Store Ext.data.Record XmlReader SimpleStore
   
   
 1) // create 最基本建立Record和Store的方法  
+``````````````````
 var myStore = new Ext.data.Store();  
 var TopicRecord = Ext.data.Record.create([  
         {name: 'title', mapping: 'topic_title'},  
@@ -21,8 +22,9 @@ var myNewRecord = new TopicRecord({
         excerpt: 'No way dude!'  
 }); // 实际的一条记录  
 myStore.add(myNewRecord);  
-  
+ `````````````````` 
 2) // 这种方法也可以构建一个store  
+``````````````````
 var store = new Ext.data.SimpleStore({  
         fields: ['abbr', 'state', 'nick'], // 一定要有这个,如果放在grid中，与column的dataIndex属性值对应  
         data : [  
@@ -31,8 +33,9 @@ var store = new Ext.data.SimpleStore({
         ['IN', 'Indiana', 'The Hospitality State']  
         ]  
 });  
-  
+``````````````````  
 3) 还有一个种方法,用ArrayReader,数据源是js二维数组,用SimpleStore  
+``````````````````
 var store = new Ext.data.SimpleStore({  
           
         fields: ['pid', 'company', 'price', 'change', 'pctChange', 'lastChange'],  
@@ -43,8 +46,10 @@ var store = new Ext.data.SimpleStore({
                 [{name:'company',mapping: 1}, {name:'price',mapping: 2}, {name:'change',mapping: 3}, {name:'pctChange',mapping: 4}, {name:'lastChange',mapping: 5}]  
                 )  
 });  
+``````````````````
 // 因为使用url会触发ajax, 是异步方式，如果是要ajax读取数据后马上触发事件，  
 // 必须添加load事件的监听  
+``````````````````
 store.addListener('load', function(st, rds, opts) {  
         // st 是当前的store, rds是读到的Record[], opts是store的配置  
         //alert(rds.getTotalCount());  
@@ -53,10 +58,11 @@ store.addListener('load', function(st, rds, opts) {
         //for( var c=0; c<rds.length; c++ ) store.addSorted(rds[c]);  
 });  
 store.load();  
-  
+  ``````````````````
 4) 还有一个种方法,用XmlReader,数据源是xml, 只能用Ext.data.Store,不能用SimpleStore  
 就因为SimpleStore,害我搞了n久才发现只能用Store  
 先看数据源：  
+``````````````````
 <?xml?>  
 <dataset>  
  <results>2</results>  
@@ -71,7 +77,9 @@ store.load();
    <occupation>Horticulturalist</occupation>  
  </row>  
 </dataset>  
+``````````````````
 js:  
+``````````````````
 var store = new Ext.data.Store({  
         fields: ['id', 'name', 'occupation'],  
         url: 't2.php',  
@@ -88,8 +96,10 @@ var store = new Ext.data.Store({
                 // 这里也可写成 ['id', 'name', 'occupation']  
         )  
 });  
+``````````````````
 // 因为使用url会触发ajax, 是异步方式，如果是要ajax读取数据后马上触发事件，  
 // 必须添加load事件的监听  
+``````````````````
 store.addListener('load', function(st, rds, opts) {  
         // st 是当前的store, rds是读到的Record[], opts是store的配置  
         //alert(rds.getTotalCount());  
@@ -98,3 +108,4 @@ store.addListener('load', function(st, rds, opts) {
         //for( var c=0; c<rds.length; c++ ) store.addSorted(rds[c]);  
 });  
 store.load();  
+``````````````````
